@@ -1,3 +1,5 @@
+import 'dart:nativewrappers/_internal/vm/lib/ffi_native_type_patch.dart';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/widgets/custom_segment.dart';
 import 'package:flutter_application_1/widgets/custom_countrylist.dart';
@@ -10,12 +12,12 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  final int selectedIndex = 0;
+
   String selectedCategory = 'Popular eSim';
-  List<String> countryList = [];
-  final TextEditingController searchValue = TextEditingController();
   String searchText = '';
-  final List<String> popularNameList = [
+
+  final TextEditingController searchValue = TextEditingController();
+  final List<String> popularNameList = const [
     'India',
     'Germany',
     'Canada',
@@ -29,14 +31,20 @@ class _HomePageState extends State<HomePage> {
     'Dubai',
   ];
 
-  final List<String> regionalNameList = [
+  final List<String> regionalNameList = const [
     'Algeria',
     'America',
     'London',
     'Dubai',
   ];
 
-  final List<String> globalNameList = ['Algeria', 'America'];
+  final List<String> globalNameList = const ['Algeria', 'America'];
+
+  @override
+  void dispose() {
+    searchValue.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -68,38 +76,37 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget _buildListForHome() {
-    if (selectedCategory == 'Popular eSim') {
-      countryList = popularNameList;
-    } else if (selectedCategory == 'Regional eSim') {
-      countryList = regionalNameList;
-    } else {
-      countryList = globalNameList;
-    }
-    List<String> filterContries = countryList.where((country) {
-      return country.toLowerCase().contains(searchText.toLowerCase());
+    final List<String> countryList = selectedCategory == 'Popular eSim' 
+    ? popularNameList 
+    : selectedCategory == "Regional eSim" 
+    ? regionalNameList 
+    : globalNameList;
+    
+    final query = searchText.trim().toLowerCase();
+    final List<String> filterContries = countryList.where((country) {
+      return country.toLowerCase().contains(query);
     }).toList();
 
-    if (filterContries.isNotEmpty){
+    if (filterContries.isNotEmpty) {
       return ListView.builder(
-      padding: EdgeInsets.zero,
-      itemCount: filterContries.length,
-      itemBuilder: (context, index) {
-        return CustomCountrylist(countryName: filterContries[index]);
-      },
-    );
-    }else{
+        padding: EdgeInsets.zero,
+        itemCount: filterContries.length,
+        itemBuilder: (context, index) {
+          return CustomCountrylist(countryName: filterContries[index]);
+        },
+      );
+    } else {
       return const Center(
         child: Text(
           'No country found',
           style: TextStyle(
             fontSize: 13,
             color: Colors.grey,
-            fontWeight: FontWeight.w500
+            fontWeight: FontWeight.w500,
           ),
         ),
       );
     }
-    
   }
 
   Widget buildHeader() {
