@@ -16,9 +16,9 @@ final ValueChanged<String> onCategorySelected;
 class _CustomSegment extends State<CustomeSegmnet>{
 
   
-  String selectedCatory = 'Popular eSim';
+  String selectedCategory = 'Popular eSim';
   
-  final List<String> categories = [
+  static const List<String> categories = [
     'Popular eSim',
     'Regional eSim',
     'Global eSim'
@@ -43,13 +43,13 @@ class _CustomSegment extends State<CustomeSegmnet>{
 
       child: Row(
         children: categories.map((category){
-          final isSelected = selectedCatory == category;
+          final isSelected = selectedCategory == category;
 
           return Expanded(
             child: GestureDetector(
               onTap: (){
                 setState(() {
-                  selectedCatory = category;
+                  selectedCategory = category;
                 });
                 widget.onCategorySelected(category);
               },
