@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-import 'custom_textfileds.dart';
+import '../widgets/custom_textfileds.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -158,7 +158,9 @@ class _LoginPageState extends State<LoginPage> {
               ),
               minimumSize: const Size(double.infinity, 50),
             ),
-            onPressed: () {},
+            onPressed: () {
+              Navigator.pushNamed(context, '/tabbar');
+            },
             child: const Text(
               'Sign in',
               style: TextStyle(fontSize: 16, color: Colors.black),

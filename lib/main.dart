@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/registration_page.dart';
-import 'login_page.dart';
+import 'package:flutter_application_1/Home/home_page.dart';
+import 'package:flutter_application_1/Registration/registration_page.dart';
+import 'login/login_page.dart';
+import 'package:flutter_application_1/main_screen.dart';
 
 void main() {
   runApp(const MyApp());
@@ -19,6 +21,7 @@ class MyApp extends StatelessWidget {
       routes: {
         '/login': (context) => const LoginPage(),
         '/register':(context) => const RegistrationPage(),
+        '/tabbar':(context) => const Mainscreen()
       },
       home: LoginPage(),
     );

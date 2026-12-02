@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'custom_textfileds.dart';
+import '../widgets/custom_textfileds.dart';
 class RegistrationPage extends StatefulWidget {
   const RegistrationPage({super.key});
 
