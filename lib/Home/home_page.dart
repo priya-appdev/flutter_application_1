@@ -1,8 +1,8 @@
-import 'dart:nativewrappers/_internal/vm/lib/ffi_native_type_patch.dart';
-
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/widgets/common_header.dart';
 import 'package:flutter_application_1/widgets/custom_segment.dart';
 import 'package:flutter_application_1/widgets/custom_countrylist.dart';
+import 'package:flutter_application_1/widgets/custom_segment.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -110,14 +110,10 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget buildHeader() {
-    final screenHeight = MediaQuery.of(context).size.height;
 
-    return Container(
-      width: double.infinity,
-      height: screenHeight * 0.25,
-      color: Colors.black,
+    return CommonHeader(
       child: Padding(
-        padding: const EdgeInsets.only(top: 50, left: 20, right: 20),
+        padding: const EdgeInsets.fromLTRB(15,50,15,20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -157,12 +153,8 @@ class _HomePageState extends State<HomePage> {
                 ),
               ],
             ),
-            const Spacer(),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Padding(
-                padding: const EdgeInsets.only(bottom: 12),
-                child: TextField(
+            const SizedBox(height: 10,),
+            TextField(
                   controller: searchValue,
 
                   decoration: InputDecoration(
@@ -179,37 +171,16 @@ class _HomePageState extends State<HomePage> {
                     setState(() {
                       searchText = value;
                     });
-                    // List<String> filterContries = countryList.where((country) {
-                    //   return country.toLowerCase().contains(
-                    //     searchText.toLowerCase(),
-                    //   );
-                    // }).toList();
-
-                    // if (filterContries.isEmpty && value.trim().isNotEmpty) {
-                    //   showDialog(
-                    //     context: context,
-                    //     builder: (context) {
-                    //       return AlertDialog(
-                    //         title: const Text('No Country Found'),
-                    //         content: const Text(
-                    //           'Please try another country name.',
-                    //         ),
-                    //         actions: [
-                    //           TextButton(
-                    //             onPressed: () {
-                    //               Navigator.pop(context);
-                    //             },
-                    //             child: const Text('OK'),
-                    //           ),
-                    //         ],
-                    //       );
-                    //     },
-                    //   );
-                    // }
                   },
                 ),
-              ),
-            ),
+            // const Spacer(),
+            // Align(
+            //   alignment: Alignment.centerLeft,
+            //   child: Padding(
+            //     padding: const EdgeInsets.only(bottom: 12),
+            //     child: 
+            //   ),
+            // ),
           ],
         ),
       ),

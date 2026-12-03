@@ -180,7 +180,7 @@ class _RegistrationState extends State<RegistrationPage> {
           const SizedBox(width: 2),
           const Text(
             "I'd like to receive promotional emails",
-            style: TextStyle(fontSize: 18),
+            style: TextStyle(fontSize: 15),
           ),
         ],
       ),
@@ -199,7 +199,9 @@ class _RegistrationState extends State<RegistrationPage> {
           ),
           minimumSize: const Size(double.infinity, 50),
         ),
-        onPressed: () {},
+        onPressed: () {
+          Navigator.pushNamed(context, '/tabbar');
+        },
         child: const Text(
           'Register',
           style: TextStyle(fontSize: 16, color: Colors.black),
@@ -213,7 +215,8 @@ class _RegistrationState extends State<RegistrationPage> {
       padding: EdgeInsets.symmetric(horizontal: 32),
       child: Text(
         'By Signing up for an account, I agree to the Terms & Confitions.Learn more about how we use and protect your data in our Privacy Policy',
-        style: TextStyle(color: Colors.grey, fontSize: 15),
+        maxLines: 4,
+        style: TextStyle(color: Colors.grey, fontSize: 15,),
       ),
     );
   }
