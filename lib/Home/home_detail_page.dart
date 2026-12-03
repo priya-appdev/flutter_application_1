@@ -12,30 +12,17 @@ class HomePageDetail extends StatefulWidget {
 
 class _HomePageDetail extends State<HomePageDetail> {
   String selectedCategory = 'Popular eSim';
-  static const List<String> validityList = [
-    '7 Days',
-    '14 Days',
-    '15 Days',
-    '21 Days',
-    '28 Days',
-    '30 Days',
-    '45 Days',
-    '60 Days',
-    '90 Days',
-    '365 Days',
-  ];
-
-  static const List<String> dataList = [
-    '1 GB',
-    '2 GB',
-    '3 GB',
-    '5 GB',
-    '10 GB',
-    '15 GB',
-    '20 GB',
-    '25 GB',
-    '50 GB',
-    'Unlimited',
+  static const List<Map<String, String>> packages = [
+    {'validity': '7 Days', 'data': '1 GB'},
+    {'validity': '14 Days', 'data': '2 GB'},
+    {'validity': '15 Days', 'data': '3 GB'},
+    {'validity': '21 Days', 'data': '5 GB'},
+    {'validity': '28 Days', 'data': '10 GB'},
+    {'validity': '30 Days', 'data': '15 GB'},
+    {'validity': '45 Days', 'data': '20 GB'},
+    {'validity': '60 Days', 'data': '25 GB'},
+    {'validity': '90 Days', 'data': '50 GB'},
+    {'validity': '365 Days', 'data': 'Unlimited'},
   ];
 
   @override
@@ -148,33 +135,34 @@ class _HomePageDetail extends State<HomePageDetail> {
   }
 
   Widget buildSegment() {
-    return Container(
-      width: double.infinity,
-      color: Colors.white,
-      child: CustomeSegmnet(
-        onCategorySelected: (category) {
+    return CustomeSegmnet(
+      onCategorySelected: (category) {
+        setState(() {
           selectedCategory = category;
-        },
-      ),
+        });
+      },
     );
   }
 
   Widget buildPackage() {
-
     return ListView.builder(
       padding: EdgeInsets.zero,
-      itemCount: validityList.length,
-      itemBuilder: (context,index){
-        return PackageView(title: validityList[index], value: dataList[index]);
-    });
+      itemCount: packages.length,
+      itemBuilder: (context, index) {
+        return PackageView(
+          title: packages[index]['Validity']!,
+          value: packages[index]['data']!,
+        );
+      },
+    );
   }
 
   Widget buildBottomView() {
     return Column(
       children: [
-        buildSegment(), 
-        // SizedBox(height: 15), 
-        Expanded(child: buildPackage())
+        buildSegment(),
+        // SizedBox(height: 15),
+        Expanded(child: buildPackage()),
       ],
     );
   }
