@@ -162,6 +162,7 @@ class _HomePageDetail extends State<HomePageDetail> {
   Widget buildPackage() {
 
     return ListView.builder(
+      padding: EdgeInsets.zero,
       itemCount: validityList.length,
       itemBuilder: (context,index){
         return PackageView(title: validityList[index], value: dataList[index]);
