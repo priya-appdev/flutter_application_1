@@ -46,7 +46,7 @@
 		</data>
 		<key>Frameworks/App.framework/App</key>
 		<data>
-		zUWLX+hRC2J8W5Hl+FZUpCLnW2I=
+		1kTlFRA/WtMCH3W2h3IwCbRiPQc=
 		</data>
 		<key>Frameworks/App.framework/Info.plist</key>
 		<data>
@@ -54,7 +54,7 @@
 		</data>
 		<key>Frameworks/App.framework/_CodeSignature/CodeResources</key>
 		<data>
-		3XEcXYRTzSjX6dRgHvhM05ItAoU=
+		6uBlfX/+/fOD1B2JhcNJho99HWA=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.bin</key>
 		<data>
@@ -82,7 +82,7 @@
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/kernel_blob.bin</key>
 		<data>
-		ATjHRMikmpgKFdgUSxKO9sB8JcQ=
+		1K8yiX7c2iNItBSKwjUTAt8sTcE=
 		</data>
 		<key>Frameworks/App.framework/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>
 		<data>
@@ -202,7 +202,7 @@
 		</data>
 		<key>Info.plist</key>
 		<data>
-		37JYbO8Xr1n1z2GVtJQe7nyP/sE=
+		gjB9UWXcQomINuCLDx7mdmNB7PY=
 		</data>
 		<key>PkgInfo</key>
 		<data>
@@ -293,7 +293,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			gS/piKw/ppBMoxwwUxh0pPrHXMTMdJUNB8gWao6LyvQ=
+			YzK2Sa5fFwTd2JcV8Y1WYJDNEWGTYoImg6Re/DMZVgc=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/Info.plist</key>
@@ -307,7 +307,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			D/iF7Ig/zUcV1/hwRRMAM81bb7OwWETOh+Th6/OPGsM=
+			ij9W37GHW0EJOkVAJ/ETZ/wlA7btLE49YjICi6yoOq0=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/AssetManifest.bin</key>
@@ -356,7 +356,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			RHjWI8YjAyVgOtgdjDORpWeQ4NneLo448YogS1NUZRY=
+			n9CNIxj27ObMzFWIWDmbLfuLFKUwM8LwgZR6VeazqHs=
 			</data>
 		</dict>
 		<key>Frameworks/App.framework/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>

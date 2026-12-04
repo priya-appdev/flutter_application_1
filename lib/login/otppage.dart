@@ -114,10 +114,17 @@ class _OtpPage extends State<OtpPage> {
                         ),
                       ),
                       onChanged: (value) {
-                        if (value.isNotEmpty && index < 5) {
-                          FocusScope.of(context)
-                              .requestFocus(otpFocusNodes[index + 1]);
+                        if (value.length == 1){
+                          if (index < 5){
+                            FocusScope.of(context).nextFocus();
+                          }else{
+                            FocusScope.of(context).unfocus();
+                          }
                         }
+                        // if (value.isNotEmpty && index < 5) {
+                        //   FocusScope.of(context)
+                        //       .requestFocus(otpFocusNodes[index + 1]);
+                        // }
                       },
                     ),
                   ),
