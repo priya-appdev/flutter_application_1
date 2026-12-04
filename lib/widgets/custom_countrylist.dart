@@ -28,7 +28,7 @@ class CustomCountrylist extends StatelessWidget{
           splashColor: Colors.transparent,
           highlightColor: Colors.transparent,
           onTap: () {
-            Navigator.pushNamed(context, '/home_page_detail');
+            Navigator.pushNamed(context, '/home_page_detail',arguments: countryName);
           },
           child: Padding(
             padding: const EdgeInsets.all(20),

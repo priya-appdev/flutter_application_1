@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class customHeader extends StatelessWidget{
+class CustomHeader extends StatelessWidget{
 
   @override
   Widget build(BuildContext context) {

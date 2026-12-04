@@ -1,5 +1,9 @@
 import 'package:flutter/material.dart';
+
 import '../widgets/custom_textfileds.dart';
+
+import 'package:flutter_application_1/widgets/common_header.dart';
+
 class RegistrationPage extends StatefulWidget {
   const RegistrationPage({super.key});
 
@@ -35,42 +39,39 @@ class _RegistrationState extends State<RegistrationPage> {
         children: [
           buildHeader(),
           const SizedBox(height: 20),
-          Expanded( // beciase takes availabel space from headerview till bottom
-            child: buildBottomView()
-          )
+          Expanded(
+            // beciase takes availabel space from headerview till bottom
+            child: buildBottomView(),
+          ),
         ],
       ),
     );
   }
 
   Widget buildHeader() {
-    final screenHeight = MediaQuery.sizeOf(context).height;
-
-    return Container(
-      width: double.infinity,
-      height: screenHeight * 0.25,
-      color: Colors.black,
+    return CommonHeader(
       child: Padding(
-        padding: const EdgeInsets.only(top: 50, left: 20, right: 20),
+        padding: const EdgeInsets.fromLTRB(15, 50, 15, 20),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
           children: [
             Row(
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
-                TextButton(
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                  style: TextButton.styleFrom(
-                    padding: EdgeInsets.zero,
-                    minimumSize: Size.zero,
-                  ),
-                  child: const Icon(
+                Transform.translate(offset: const Offset(-10, 0),
+                child: IconButton(
+                  padding: EdgeInsets.zero,
+                  constraints: BoxConstraints(),
+                  icon: const Icon(
                     Icons.arrow_back,
                     color: Colors.white,
                     size: 30,
                   ),
+                  onPressed: () => Navigator.pop(context),
                 ),
+              ),
+                
                 TextButton(
                   onPressed: () {
                     Navigator.pop(context);
@@ -82,35 +83,23 @@ class _RegistrationState extends State<RegistrationPage> {
                 ),
               ],
             ),
-
-            const Spacer(),
-            Align(
-              alignment: Alignment.centerLeft,
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'Sign up',
-                      style: TextStyle(
-                        color: Colors.yellow,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        decoration: TextDecoration.none,
-                      ),
-                    ),
-                    const SizedBox(height: 12),
-                    const Text(
-                      "Let's driven into your account",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        decoration: TextDecoration.none,
-                      ),
-                    ),
-                  ],
-                ),
+            const SizedBox(height: 20,),
+            const Text(
+              'Sign up',
+              style: TextStyle(
+                color: Colors.yellow,
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                decoration: TextDecoration.none,
+              ),
+            ),
+            const SizedBox(height: 5),
+            const Text(
+              "Let's driven into your account",
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 20,
+                decoration: TextDecoration.none,
               ),
             ),
           ],
@@ -216,12 +205,12 @@ class _RegistrationState extends State<RegistrationPage> {
       child: Text(
         'By Signing up for an account, I agree to the Terms & Confitions.Learn more about how we use and protect your data in our Privacy Policy',
         maxLines: 4,
-        style: TextStyle(color: Colors.grey, fontSize: 15,),
+        style: TextStyle(color: Colors.grey, fontSize: 15),
       ),
     );
   }
 
-   Widget buildBottomView(){
+  Widget buildBottomView() {
     return SingleChildScrollView(
       child: Column(
         children: [
@@ -235,6 +224,5 @@ class _RegistrationState extends State<RegistrationPage> {
         ],
       ),
     );
-   }
+  }
 }
-

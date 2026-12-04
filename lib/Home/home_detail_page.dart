@@ -1,32 +1,51 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/widgets/common_header.dart';
 import 'package:flutter_application_1/widgets/custom_segment.dart';
 import 'package:flutter_application_1/widgets/custome_package.dart';
+import 'package:flutter_application_1/widgets/custome_item.dart';
 
 class HomePageDetail extends StatefulWidget {
-  const HomePageDetail({super.key});
+  final String countryName;
+  const HomePageDetail({required this.countryName, super.key});
 
   @override
   State<HomePageDetail> createState() => _HomePageDetail();
 }
 
 class _HomePageDetail extends State<HomePageDetail> {
+  final TextEditingController searchText = TextEditingController();
+
   String selectedCategory = 'Popular eSim';
-  static const List<Map<String, String>> packages = [
-    {'validity': '7 Days', 'data': '1 GB'},
-    {'validity': '14 Days', 'data': '2 GB'},
-    {'validity': '15 Days', 'data': '3 GB'},
-    {'validity': '21 Days', 'data': '5 GB'},
-    {'validity': '28 Days', 'data': '10 GB'},
-    {'validity': '30 Days', 'data': '15 GB'},
-    {'validity': '45 Days', 'data': '20 GB'},
-    {'validity': '60 Days', 'data': '25 GB'},
-    {'validity': '90 Days', 'data': '50 GB'},
-    {'validity': '365 Days', 'data': 'Unlimited'},
+
+  static const List<String> countryList = [
+    'India',
+    'United Kingdom',
+    'UK',
+    'United Arab Emirates',
   ];
+  static const Map<String, List<Map<String, String>>> categoryPackages = {
+    'Popular eSim': [
+      {'price': '100', 'validity': '7 Days', 'data': '1 GB'},
+      {'price': '150', 'validity': '14 Days', 'data': '2 GB'},
+      {'price': '160', 'validity': '15 Days', 'data': '3 GB'},
+    ],
+    'Regional eSim': [
+      {'price': '110', 'validity': '7 Days', 'data': '5 GB'},
+      {'price': '120', 'validity': '15 Days', 'data': '10 GB'},
+      {'price': '130', 'validity': '30 Days', 'data': '20 GB'},
+    ],
+    'Global eSim': [
+      {'price': '170', 'validity': '14 Days', 'data': '3 GB'},
+      {'price': '180', 'validity': '30 Days', 'data': '10 GB'},
+      {'price': '190', 'validity': '60 Days', 'data': '20 GB'},
+    ],
+  };
 
   @override
   void dispose() {
+    searchText.dispose();
     super.dispose();
   }
 
@@ -50,52 +69,58 @@ class _HomePageDetail extends State<HomePageDetail> {
           children: [
             Row(
               children: [
-                TextButton(
-                  style: TextButton.styleFrom(
+                Transform.translate(
+                  offset: const Offset(-10, 0),
+                  child: IconButton(
                     padding: EdgeInsets.zero,
-                    minimumSize: Size.zero,
-                    tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                    icon: const Icon(
+                      Icons.arrow_back,
+                      color: Colors.white,
+                      size: 30,
+                    ),
+                    onPressed: () => Navigator.pop(context),
                   ),
-                  onPressed: () {
-                    Navigator.pop(context);
-                  },
-                  child: Icon(Icons.arrow_back, color: Colors.white, size: 30),
                 ),
-                const Expanded(child: SizedBox()),
-                const Row(
+
+                const Spacer(),
+                Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
                     Icon(Icons.abc, color: Colors.white, size: 35),
                     SizedBox(width: 15),
                     Text(
-                      'India',
+                      widget.countryName,
                       style: TextStyle(fontSize: 15, color: Colors.white),
                     ),
                   ],
                 ),
-                const Expanded(child: SizedBox()),
+                const Spacer(),
                 IconButton(
-                  style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                  onPressed: () {},
-                  icon: Icon(Icons.card_travel, color: Colors.white, size: 30),
+                  padding: EdgeInsets.zero,
+                  onPressed: () => Navigator.pop(context),
+                  icon: const Icon(
+                    Icons.card_travel,
+                    color: Colors.white,
+                    size: 30,
+                  ),
                 ),
               ],
             ),
             const SizedBox(height: 10),
             TextField(
+              controller: searchText,
               decoration: InputDecoration(
                 filled: true,
                 fillColor: Colors.white,
                 hintText: 'Search package',
-                hintStyle: TextStyle(color: Colors.grey),
-                prefixIcon: Icon(Icons.search),
-                prefixIconColor: Colors.grey,
+                hintStyle: const TextStyle(color: Colors.grey),
+                prefixIcon: const Icon(Icons.search, color: Colors.grey),
                 border: OutlineInputBorder(
                   borderRadius: BorderRadius.circular(10),
                 ),
               ),
             ),
-            SizedBox(height: 20),
+            const SizedBox(height: 20),
             Row(
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
@@ -106,7 +131,7 @@ class _HomePageDetail extends State<HomePageDetail> {
                     tapTargetSize: MaterialTapTargetSize.shrinkWrap,
                   ),
                   onPressed: () {},
-                  child: Icon(
+                  child: const Icon(
                     Icons.cast_rounded,
                     color: Colors.amber,
                     size: 30,
@@ -117,12 +142,9 @@ class _HomePageDetail extends State<HomePageDetail> {
                   child: SingleChildScrollView(
                     scrollDirection: Axis.horizontal,
                     child: Row(
-                      children: [
-                        buildCustomItem('India'),
-                        buildCustomItem('United Kingdom'),
-                        buildCustomItem('UK'),
-                        buildCustomItem('United Arab Emirates'),
-                      ],
+                      children: countryList
+                          .map((country) => CustomeItem(title: country))
+                          .toList(),
                     ),
                   ),
                 ),
@@ -134,49 +156,36 @@ class _HomePageDetail extends State<HomePageDetail> {
     );
   }
 
-  Widget buildSegment() {
-    return CustomeSegmnet(
-      onCategorySelected: (category) {
-        setState(() {
-          selectedCategory = category;
-        });
-      },
-    );
-  }
-
-  Widget buildPackage() {
-    return ListView.builder(
-      padding: EdgeInsets.zero,
-      itemCount: packages.length,
-      itemBuilder: (context, index) {
-        return PackageView(
-          title: packages[index]['Validity']!,
-          value: packages[index]['data']!,
-        );
-      },
-    );
-  }
-
   Widget buildBottomView() {
     return Column(
       children: [
-        buildSegment(),
-        // SizedBox(height: 15),
+        CustomeSegmnet(onCategorySelected: updateCategory),
         Expanded(child: buildPackage()),
       ],
     );
   }
 
-  Widget buildCustomItem(String item) {
-    return Container(
-      margin: EdgeInsets.only(right: 10),
-      padding: EdgeInsets.symmetric(horizontal: 8, vertical: 8),
-      decoration: BoxDecoration(
-        color: Colors.white,
-        border: Border.all(color: Colors.amber, width: 1),
-        borderRadius: BorderRadius.circular(15),
-      ),
-      child: Text(item, style: TextStyle(color: Colors.black)),
+  Widget buildPackage() {
+    final packageName = categoryPackages[selectedCategory] ?? [];
+    return ListView.builder(
+      padding: EdgeInsets.zero,
+      itemCount: packageName.length,
+      itemBuilder: (context, index) {
+        final package = packageName[index];
+        return PackageView(
+          validity: package['validity']!,
+          data: package['data']!,
+          price: package['price']!,
+        );
+      },
     );
+  }
+
+  void updateCategory(String category) {
+    log('selected category $selectedCategory');
+    //if (selectedCategory == category) return;
+    setState(() {
+      selectedCategory = category;
+    });
   }
 }

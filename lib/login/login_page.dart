@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/widgets/common_header.dart';
 
 import '../widgets/custom_textfileds.dart';
 
@@ -15,7 +16,6 @@ class _LoginPageState extends State<LoginPage> {
 
   @override
   void dispose() {
-    
     emailAddressController.dispose();
     passwordController.dispose();
     super.dispose();
@@ -35,58 +35,41 @@ class _LoginPageState extends State<LoginPage> {
   }
 
   Widget buildHeader() {
-    final screenHeight = MediaQuery.sizeOf(context).height;
-
-    return Container(
-      width: double.infinity,
-      height: screenHeight * 0.25,
-      color: Colors.black,
+    return CommonHeader(
       child: Padding(
-        padding: const EdgeInsets.only(top: 50, left: 20, right: 20),
+        padding: const EdgeInsets.fromLTRB(15, 50, 15, 20),
         child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          mainAxisSize: MainAxisSize.min,
           children: [
-            Row(
-              children: [
-                Spacer(),
-                TextButton(
-                  onPressed: () {},
-                  child: const Text(
-                    'Skip',
-                    style: TextStyle(color: Colors.white, fontSize: 20),
-                  ),
-                ),
-              ],
-            ),
-            const Spacer(),
             Align(
-              alignment: Alignment.centerLeft,
-              child: Padding(
-                padding: const EdgeInsets.all(12),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    const Text(
-                      'Sign in',
-                      style: TextStyle(
-                        color: Colors.yellow,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        decoration: TextDecoration.none,
-                      ),
-                    ),
-
-                    const SizedBox(height: 12),
-                    const Text(
-                      "Let's drive into your account",
-                      style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 20,
-                        fontWeight: FontWeight.bold,
-                        decoration: TextDecoration.none,
-                      ),
-                    ),
-                  ],
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                onPressed: () {},
+                child: const Text(
+                  'Skip',
+                  style: TextStyle(color: Colors.white, fontSize: 20),
                 ),
+              ),
+            ),
+            const SizedBox(height: 20),
+            Text(
+              'Sign in',
+              style: TextStyle(
+                color: Colors.yellow,
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                decoration: TextDecoration.none,
+              ),
+            ),
+            const SizedBox(height: 5),
+            const Text(
+              "Let's drive into your account",
+              style: TextStyle(
+                color: Colors.white,
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+                decoration: TextDecoration.none,
               ),
             ),
           ],
@@ -97,6 +80,7 @@ class _LoginPageState extends State<LoginPage> {
 
   Widget buildBottomView() {
     return SingleChildScrollView(
+      scrollDirection: Axis.vertical,
       child: Column(
         children: [
           buildTextFields(),
@@ -140,7 +124,9 @@ class _LoginPageState extends State<LoginPage> {
             children: [
               Spacer(),
               TextButton(
-                onPressed: () {},
+                onPressed: () {
+                  Navigator.pushNamed(context, '/forgotpassword');
+                },
                 child: const Text(
                   'Forgot password?',
                   style: TextStyle(fontSize: 15, color: Colors.black),
@@ -154,7 +140,7 @@ class _LoginPageState extends State<LoginPage> {
             style: TextButton.styleFrom(
               backgroundColor: Colors.yellow,
               shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(25))
+                borderRadius: BorderRadius.all(Radius.circular(25)),
               ),
               minimumSize: const Size(double.infinity, 50),
             ),
@@ -217,11 +203,11 @@ class _LoginPageState extends State<LoginPage> {
 
   Widget buildSocialButton(IconData icon) {
     return Material(
-     elevation: 10,
-     shape: const CircleBorder(),
-     shadowColor: Colors.black26,
+      elevation: 10,
+      shape: const CircleBorder(),
+      shadowColor: Colors.black26,
       // decoration: BoxDecoration(
-        
+
       //   boxShadow: [
       //     BoxShadow(
       //       color: Colors.black.withOpacity(0.2),
@@ -238,7 +224,7 @@ class _LoginPageState extends State<LoginPage> {
           side: const BorderSide(color: Colors.grey, width: 1),
         ),
         onPressed: () {},
-        child:  Icon(icon, size: 40),
+        child: Icon(icon, size: 40),
       ),
     );
   }

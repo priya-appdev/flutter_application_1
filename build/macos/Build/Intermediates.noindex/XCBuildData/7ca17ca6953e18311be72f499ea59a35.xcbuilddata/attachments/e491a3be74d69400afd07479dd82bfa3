@@ -1,0 +1,19 @@
+{
+  "" : {
+    "diagnostics" : "/Users/utsav_shah/Desktop/Priya's Demo/Flutter_demo/flutter_application_1/build/macos/Build/Intermediates.noindex/FlutterFramework.build/Debug/FlutterFramework-t.build/Objects-normal/arm64/FlutterFramework-primary.dia",
+    "emit-module-dependencies" : "/Users/utsav_shah/Desktop/Priya's Demo/Flutter_demo/flutter_application_1/build/macos/Build/Intermediates.noindex/FlutterFramework.build/Debug/FlutterFramework-t.build/Objects-normal/arm64/FlutterFramework-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/utsav_shah/Desktop/Priya's Demo/Flutter_demo/flutter_application_1/build/macos/Build/Intermediates.noindex/FlutterFramework.build/Debug/FlutterFramework-t.build/Objects-normal/arm64/FlutterFramework-primary-emit-module.dia",
+    "pch" : "/Users/utsav_shah/Desktop/Priya's Demo/Flutter_demo/flutter_application_1/build/macos/Build/Intermediates.noindex/FlutterFramework.build/Debug/FlutterFramework-t.build/Objects-normal/arm64/FlutterFramework-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/utsav_shah/Desktop/Priya's Demo/Flutter_demo/flutter_application_1/build/macos/Build/Intermediates.noindex/FlutterFramework.build/Debug/FlutterFramework-t.build/Objects-normal/arm64/FlutterFramework-primary.swiftdeps"
+  },
+  "/Users/utsav_shah/Desktop/Priya's Demo/Flutter_demo/flutter_application_1/macos/Flutter/ephemeral/Packages/.packages/FlutterFramework/Sources/FlutterFramework/FlutterFramework.swift" : {
+    "const-values" : "/Users/utsav_shah/Desktop/Priya's Demo/Flutter_demo/flutter_application_1/build/macos/Build/Intermediates.noindex/FlutterFramework.build/Debug/FlutterFramework-t.build/Objects-normal/arm64/FlutterFramework.swiftconstvalues",
+    "dependencies" : "/Users/utsav_shah/Desktop/Priya's Demo/Flutter_demo/flutter_application_1/build/macos/Build/Intermediates.noindex/FlutterFramework.build/Debug/FlutterFramework-t.build/Objects-normal/arm64/FlutterFramework.d",
+    "diagnostics" : "/Users/utsav_shah/Desktop/Priya's Demo/Flutter_demo/flutter_application_1/build/macos/Build/Intermediates.noindex/FlutterFramework.build/Debug/FlutterFramework-t.build/Objects-normal/arm64/FlutterFramework.dia",
+    "index-unit-output-path" : "/FlutterFramework.build/Debug/FlutterFramework-t.build/Objects-normal/arm64/FlutterFramework.o",
+    "llvm-bc" : "/Users/utsav_shah/Desktop/Priya's Demo/Flutter_demo/flutter_application_1/build/macos/Build/Intermediates.noindex/FlutterFramework.build/Debug/FlutterFramework-t.build/Objects-normal/arm64/FlutterFramework.bc",
+    "object" : "/Users/utsav_shah/Desktop/Priya's Demo/Flutter_demo/flutter_application_1/build/macos/Build/Intermediates.noindex/FlutterFramework.build/Debug/FlutterFramework-t.build/Objects-normal/arm64/FlutterFramework.o",
+    "swift-dependencies" : "/Users/utsav_shah/Desktop/Priya's Demo/Flutter_demo/flutter_application_1/build/macos/Build/Intermediates.noindex/FlutterFramework.build/Debug/FlutterFramework-t.build/Objects-normal/arm64/FlutterFramework.swiftdeps",
+    "swiftmodule" : "/Users/utsav_shah/Desktop/Priya's Demo/Flutter_demo/flutter_application_1/build/macos/Build/Intermediates.noindex/FlutterFramework.build/Debug/FlutterFramework-t.build/Objects-normal/arm64/FlutterFramework~partial.swiftmodule"
+  }
+}

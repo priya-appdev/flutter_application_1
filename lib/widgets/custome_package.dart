@@ -1,27 +1,26 @@
 import 'package:flutter/material.dart';
 
 class PackageView extends StatefulWidget {
-
-  final String title;
-  final String value;
+  final String validity;
+  final String data;
+  final String price;
 
   const PackageView({
     super.key,
-    required this.title,
-    required this.value
+    required this.validity,
+    required this.data,
+    required this.price,
   });
-
 
   @override
   State<PackageView> createState() => _PackageView();
 }
 
 class _PackageView extends State<PackageView> {
-
   @override
   Widget build(BuildContext context) {
     return Padding(
-      padding: const EdgeInsets.fromLTRB(12,0,12,12),
+      padding: const EdgeInsets.fromLTRB(12, 0, 12, 12),
       child: Card(
         clipBehavior: Clip.antiAlias,
         shape: RoundedRectangleBorder(
@@ -37,11 +36,11 @@ class _PackageView extends State<PackageView> {
               child: Row(
                 crossAxisAlignment: CrossAxisAlignment.stretch,
                 children: [
-                  const Text("150.0", style: TextStyle(fontSize: 17)),
+                  Text("\$${widget.price}", style: TextStyle(fontSize: 17)),
                   Expanded(child: SizedBox()),
-                  _buildInfo('Validity', '15 days'),
+                  _buildInfo('Validity', widget.validity),
                   Expanded(child: SizedBox()),
-                  _buildInfo('Data', '3 GB'),
+                  _buildInfo('Data', widget.data),
                   Expanded(child: SizedBox()),
                   const Center(
                     child: Icon(

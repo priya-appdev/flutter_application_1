@@ -1,3 +1,5 @@
+import 'dart:developer';
+
 import 'package:flutter/material.dart';
 
 class CustomeSegmnet extends StatefulWidget {
@@ -35,14 +37,15 @@ class _CustomSegment extends State<CustomeSegmnet> {
 
   Widget buildCategoryItem(String category){
       final isSelected = selectedCategory == category;
-
+        log('selectedCategory, $selectedCategory');
+        log('category $category');
           return Expanded(
             child: GestureDetector(
               onTap: () {
                 setState(() {
                   selectedCategory = category;
                 });
-                widget.onCategorySelected(category);
+                widget.onCategorySelected(selectedCategory);
               },
               child: AnimatedContainer(
                 duration: const Duration(milliseconds: 200),
