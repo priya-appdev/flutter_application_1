@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 
-import '../widgets/custom_textfileds.dart';
+import '../../widgets/custom_textfileds.dart';
 
-import 'package:flutter_application_1/widgets/common_header.dart';
+import 'package:flutter_application_1/widgets/custom_header.dart';
 
 class RegistrationPage extends StatefulWidget {
   const RegistrationPage({super.key});
@@ -49,7 +49,7 @@ class _RegistrationState extends State<RegistrationPage> {
   }
 
   Widget buildHeader() {
-    return CommonHeader(
+    return CustomHeader(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(15, 50, 15, 20),
         child: Column(

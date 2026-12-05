@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/widgets/common_header.dart';
+import 'package:flutter_application_1/widgets/custom_header.dart';
 import 'package:flutter_application_1/widgets/custom_segment.dart';
 import 'package:flutter_application_1/widgets/custom_countrylist.dart';
 
@@ -110,7 +110,7 @@ class _HomePageState extends State<HomePage> {
 
   Widget buildHeader() {
 
-    return CommonHeader(
+    return CustomHeader(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(15,50,15,20),
         child: Column(

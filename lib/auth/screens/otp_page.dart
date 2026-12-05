@@ -1,18 +1,37 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/widgets/common_header.dart';
-import 'package:flutter_application_1/widgets/custom_textfileds.dart';
+import 'package:flutter_application_1/widgets/custom_header.dart';
 
-class Createnewpassword extends StatefulWidget {
-  const Createnewpassword({super.key});
+class OtpPage extends StatefulWidget {
+  const OtpPage({super.key});
 
   @override
-  State<Createnewpassword> createState() => _Createnewpassword();
+  State<OtpPage> createState() => _OtpPage();
 }
 
-class _Createnewpassword extends State<Createnewpassword> {
+class _OtpPage extends State<OtpPage> {
+  final TextEditingController num1 = TextEditingController();
+  final TextEditingController num2 = TextEditingController();
 
-  final TextEditingController newPassword = TextEditingController();
-  final TextEditingController confirmPassword = TextEditingController();
+  final List<TextEditingController> otpController = List.generate(
+    6,
+    (index) => TextEditingController(),
+  );
+
+  final List<FocusNode> otpFocusNodes = List.generate(
+    6,
+    (index) => FocusNode(),
+  );
+
+  @override
+  void dispose() {
+    for (final controller in otpController) {
+      controller.dispose();
+    }
+    for (final focusNode in otpFocusNodes) {
+      focusNode.dispose();
+    }
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -28,7 +47,7 @@ class _Createnewpassword extends State<Createnewpassword> {
   }
 
   Widget buildHeader() {
-    return CommonHeader(
+    return CustomHeader(
       child: Padding(
         padding: EdgeInsets.fromLTRB(15, 50, 15, 20),
         child: Column(
@@ -74,19 +93,42 @@ class _Createnewpassword extends State<Createnewpassword> {
       padding: EdgeInsets.symmetric(horizontal: 32),
       child: Column(
         children: [
-          CustomTextField(
-            hintText: 'Enter new password',
-            prefixIcon: Icon(Icons.lock),
-            controller: newPassword,
-            obscureText: true,
+          Row(
+            children: List.generate(
+              4,
+              (index) => Expanded(
+                child: Padding(
+                  padding: EdgeInsets.symmetric(horizontal: 8),
+                  child: AspectRatio(
+                    aspectRatio: 1,
+                    child: TextField(
+                      controller: otpController[index],
+                      textAlign: TextAlign.center,
+                      keyboardType: TextInputType.number,
+                      maxLength: 1,
+                      decoration: const InputDecoration(
+                        counterText: '',
+                        border: OutlineInputBorder(
+                          borderRadius: BorderRadius.all(Radius.circular(10)),
+                          borderSide: BorderSide(color: Colors.black, width: 1),
+                        ),
+                      ),
+                      onChanged: (value) {
+                        if (value.length == 1){
+                          if (index < 5){
+                            FocusScope.of(context).nextFocus();
+                          }else{
+                            FocusScope.of(context).unfocus();
+                          }
+                        }
+                      },
+                    ),
+                  ),
+                ),
+              ),
+            ),
           ),
-          SizedBox(height: 15),
-          CustomTextField(
-            hintText: 'Enter confirm password',
-            prefixIcon: Icon(Icons.lock),
-            controller: confirmPassword,
-            obscureText: true,
-          ),
+
           SizedBox(height: 20),
           TextButton(
             style: TextButton.styleFrom(
@@ -98,7 +140,7 @@ class _Createnewpassword extends State<Createnewpassword> {
               minimumSize: const Size(double.infinity, 50),
             ),
             onPressed: () {
-              Navigator.popUntil(context, ModalRoute.withName('/login'));
+              Navigator.pushNamed(context, '/createnewpassword');
             },
             child: const Text(
               'Submit',

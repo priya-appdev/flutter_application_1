@@ -2,15 +2,20 @@ import 'package:flutter/material.dart';
 
 class CustomHeader extends StatelessWidget{
 
+  const CustomHeader({
+    super.key,
+    required this.child
+  });
+
+  final Widget child;
+
   @override
   Widget build(BuildContext context) {
-
-    final screenHeight = MediaQuery.of(context).size.height;
-
+  
     return Container(
       width: double.infinity,
-      height: screenHeight * 0.40,
-      color: Colors.black,
+      color: Colors.pink,
+      child: child,
     );
   }
 }

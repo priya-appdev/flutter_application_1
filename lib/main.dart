@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/Home/home_detail_page.dart';
-import 'package:flutter_application_1/Registration/registration_page.dart';
-import 'package:flutter_application_1/login/createnewpassword.dart';
-import 'package:flutter_application_1/login/forgot_password.dart';
-import 'package:flutter_application_1/login/otppage.dart';
-import 'login/login_page.dart';
+import 'package:flutter_application_1/auth/screens/registration_page.dart';
+import 'package:flutter_application_1/auth/screens/create_new_password.dart';
+import 'package:flutter_application_1/auth/screens/forgot_password.dart';
+import 'package:flutter_application_1/auth/screens/otp_page.dart';
+import 'Profile/update_profile_page.dart';
+import 'auth/screens/login_page.dart';
 import 'package:flutter_application_1/main_screen.dart';
 
 void main() {
@@ -27,6 +28,7 @@ class MyApp extends StatelessWidget {
         '/forgotpassword':(context) => const ForgotPassword(),
         '/otppassword':(context) => const OtpPage(),
         '/createnewpassword':(context) => const Createnewpassword(),
+        '/updateprofile':(context) => const UpdateProfilePage(),
         '/tabbar':(context) => const Mainscreen(),
         '/home_page_detail':(context) {
           final country = ModalRoute.of(context)!.settings.arguments as String;

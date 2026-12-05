@@ -1,7 +1,7 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/widgets/common_header.dart';
+import 'package:flutter_application_1/widgets/custom_header.dart';
 import 'package:flutter_application_1/widgets/custom_segment.dart';
 import 'package:flutter_application_1/widgets/custome_package.dart';
 import 'package:flutter_application_1/widgets/custome_item.dart';
@@ -62,7 +62,7 @@ class _HomePageDetail extends State<HomePageDetail> {
   }
 
   Widget buildHeader() {
-    return CommonHeader(
+    return CustomHeader(
       child: Padding(
         padding: const EdgeInsets.fromLTRB(15, 50, 15, 20),
         child: Column(
