@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/Home/home_page.dart';
-import 'package:flutter_application_1/Profile/profile_page.dart';
-import 'package:flutter_application_1/Setting/setting_page.dart';
+import 'package:flutter_application_1/features/Home/screens/home_page.dart';
+import 'package:flutter_application_1/features/Profile/screens/profile_page.dart';
+import 'package:flutter_application_1/features/Setting/setting_page.dart';
 
 class Mainscreen extends StatefulWidget{
 
