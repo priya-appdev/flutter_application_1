@@ -11,12 +11,11 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-
   String selectedCategory = 'Popular eSim';
   String searchText = '';
 
   final TextEditingController searchValue = TextEditingController();
-  final List<String> popularNameList = const [ 
+  final List<String> popularNameList = const [
     'India',
     'Germany',
     'Canada',
@@ -75,12 +74,12 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget _buildListForHome() {
-    final List<String> countryList = selectedCategory == 'Popular eSim' 
-    ? popularNameList 
-    : selectedCategory == "Regional eSim" 
-    ? regionalNameList 
-    : globalNameList;
-    
+    final List<String> countryList = selectedCategory == 'Popular eSim'
+        ? popularNameList
+        : selectedCategory == "Regional eSim"
+        ? regionalNameList
+        : globalNameList;
+
     final query = searchText.trim().toLowerCase();
     final List<String> filterContries = countryList.where((country) {
       return country.toLowerCase().contains(query);
@@ -109,10 +108,9 @@ class _HomePageState extends State<HomePage> {
   }
 
   Widget buildHeader() {
-
     return CustomHeader(
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(15,50,15,20),
+        padding: const EdgeInsets.fromLTRB(15, 50, 15, 20),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
@@ -152,32 +150,32 @@ class _HomePageState extends State<HomePage> {
                 ),
               ],
             ),
-            const SizedBox(height: 10,),
+            const SizedBox(height: 10),
             TextField(
-                  controller: searchValue,
+              controller: searchValue,
 
-                  decoration: InputDecoration(
-                    filled: true,
-                    fillColor: Colors.white,
-                    hintText: 'Search All Countries',
-                    hintStyle: const TextStyle(color: Colors.grey),
-                    prefixIcon: const Icon(Icons.search, color: Colors.grey),
-                    border: OutlineInputBorder(
-                      borderRadius: BorderRadius.circular(10),
-                    ),
-                  ),
-                  onChanged: (value) {
-                    setState(() {
-                      searchText = value;
-                    });
-                  },
+              decoration: InputDecoration(
+                filled: true,
+                fillColor: Colors.white,
+                hintText: 'Search All Countries',
+                hintStyle: const TextStyle(color: Colors.grey),
+                prefixIcon: const Icon(Icons.search, color: Colors.grey),
+                border: OutlineInputBorder(
+                  borderRadius: BorderRadius.circular(10),
                 ),
+              ),
+              onChanged: (value) {
+                setState(() {
+                  searchText = value;
+                });
+              },
+            ),
             // const Spacer(),
             // Align(
             //   alignment: Alignment.centerLeft,
             //   child: Padding(
             //     padding: const EdgeInsets.only(bottom: 12),
-            //     child: 
+            //     child:
             //   ),
             // ),
           ],

@@ -10,7 +10,6 @@ class Createnewpassword extends StatefulWidget {
 }
 
 class _Createnewpassword extends State<Createnewpassword> {
-
   final TextEditingController newPassword = TextEditingController();
   final TextEditingController confirmPassword = TextEditingController();
 
@@ -82,7 +81,7 @@ class _Createnewpassword extends State<Createnewpassword> {
           ),
           SizedBox(height: 15),
           CustomTextField(
-            hintText: 'Enter confirm password',
+            hintText: 'Enter retype password',
             prefixIcon: Icon(Icons.lock),
             controller: confirmPassword,
             obscureText: true,

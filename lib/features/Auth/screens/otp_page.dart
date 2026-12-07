@@ -114,10 +114,10 @@ class _OtpPage extends State<OtpPage> {
                         ),
                       ),
                       onChanged: (value) {
-                        if (value.length == 1){
-                          if (index < 5){
+                        if (value.length == 1) {
+                          if (index < 5) {
                             FocusScope.of(context).nextFocus();
-                          }else{
+                          } else {
                             FocusScope.of(context).unfocus();
                           }
                         }

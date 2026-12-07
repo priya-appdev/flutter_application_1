@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/features/Auth/bloc/login/login_bloc.dart';
 import 'package:flutter_application_1/features/Auth/bloc/login/login_event.dart';
@@ -6,7 +5,6 @@ import 'package:flutter_application_1/features/Auth/bloc/login/login_state.dart'
 import 'package:flutter_application_1/common/widgets/custom_header.dart';
 import 'package:flutter_application_1/common/widgets/custom_textfileds.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});

@@ -10,7 +10,6 @@ class ForgotPassword extends StatefulWidget {
 }
 
 class _ForgotPassword extends State<ForgotPassword> {
-
   final TextEditingController emailAddress = TextEditingController();
 
   @override
@@ -52,9 +51,9 @@ class _ForgotPassword extends State<ForgotPassword> {
                 decoration: TextDecoration.none,
               ),
             ),
-            SizedBox(height: 5,),
+            SizedBox(height: 5),
             const Text(
-              'Enter your email and send OTP',
+              'Enter your email and OTP will receive to your email id',
               style: TextStyle(
                 color: Colors.white,
                 fontSize: 15,
@@ -67,31 +66,35 @@ class _ForgotPassword extends State<ForgotPassword> {
       ),
     );
   }
-  Widget buildBottomview(){
+
+  Widget buildBottomview() {
     return Padding(
       padding: EdgeInsets.symmetric(horizontal: 32),
       child: Column(
         children: [
-          CustomTextField(hintText: 'Enter email address', prefixIcon: Icon(Icons.email), controller: emailAddress),
-          SizedBox(
-            height: 20,
+          CustomTextField(
+            hintText: 'Enter email address',
+            prefixIcon: Icon(Icons.email),
+            controller: emailAddress,
           ),
+          SizedBox(height: 20),
           TextButton(
             style: TextButton.styleFrom(
               foregroundColor: Colors.white,
               backgroundColor: Colors.amber,
               shape: const RoundedRectangleBorder(
-                borderRadius: BorderRadius.all(Radius.circular(25))
+                borderRadius: BorderRadius.all(Radius.circular(25)),
               ),
-              minimumSize: const Size(double.infinity, 50)
-              
+              minimumSize: const Size(double.infinity, 50),
             ),
-            onPressed: (){
+            onPressed: () {
               Navigator.pushNamed(context, '/otppassword');
-          }, child: const Text('Send OTP',style: TextStyle(
-            color: Colors.white,
-            fontSize: 18
-          ),))
+            },
+            child: const Text(
+              'Send OTP',
+              style: TextStyle(color: Colors.white, fontSize: 18),
+            ),
+          ),
         ],
       ),
     );

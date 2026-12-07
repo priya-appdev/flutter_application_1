@@ -30,7 +30,10 @@ class _PackageAdd extends State<PackageAdd> {
               children: [
                 Icon(Icons.abc, color: Colors.white, size: 35),
                 SizedBox(width: 15),
-                Text('India', style: TextStyle(fontSize: 15, color: Colors.white)),
+                Text(
+                  'India',
+                  style: TextStyle(fontSize: 15, color: Colors.white),
+                ),
               ],
             ),
             Spacer(),
@@ -41,15 +44,12 @@ class _PackageAdd extends State<PackageAdd> {
     );
   }
 
-  Widget buildBottomView(){
+  Widget buildBottomView() {
     return Container(
-      child: Card(
-        child: Column(
-          children: [
+      child: Card(child: Column(children: [
             
           ],
-        ),
-      ),
+        )),
     );
   }
 }
