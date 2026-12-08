@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 
 class CommonAlert {
@@ -7,23 +6,24 @@ class CommonAlert {
     required String title,
     required String message,
 
-    String candelText = 'Cancel',
+    String? candelText = 'Cancel',
     String confirmText = 'OK',
     VoidCallback? onConfirm,
   }) {
     showAdaptiveDialog(
       context: context,
-      builder: (context) {
+      builder: (dialogContext) {
         return AlertDialog.adaptive(
           title: Text(title),
           content: Text(message),
           actions: [
-            TextButton(
-              onPressed: () {
-                Navigator.pop(context);
-              },
-              child: Text(candelText),
-            ),
+            if (candelText != null)
+              TextButton(
+                onPressed: () {
+                  Navigator.pop(dialogContext);
+                },
+                child: Text(candelText),
+              ),
             TextButton(
               onPressed: () {
                 Navigator.pop(context);

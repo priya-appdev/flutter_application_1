@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_application_1/common/widgets/custom_header.dart';
+import 'package:flutter_application_1/common/widgets/common_alert.dart';
 import 'package:flutter_application_1/common/widgets/custom_textfileds.dart';
 import 'package:flutter_application_1/features/Auth/bloc/registration/registration_state.dart';
 import 'package:flutter_application_1/features/Auth/bloc/registration/registration_event.dart';
@@ -22,6 +23,7 @@ class _RegistrationState extends State<RegistrationPage> {
       TextEditingController();
 
   bool receivePromotionalEmails = false;
+  final _formKey = GlobalKey<FormState>();
 
   @override
   void dispose() {
@@ -131,39 +133,18 @@ class _RegistrationState extends State<RegistrationPage> {
             hintText: 'First name',
             prefixIcon: const Icon(Icons.person),
             controller: firstNameController,
-            validator: (value) {
-              if (value == null || value.trim().isEmpty) {
-                return 'Please enter first name';
-              }
-              return null;
-            },
           ),
           const SizedBox(height: 20),
           CustomTextField(
             hintText: 'Last name',
             prefixIcon: const Icon(Icons.person),
             controller: lastNameController,
-            validator: (value) {
-              if (value == null || value.trim().isEmpty) {
-                return 'Please enter last name';
-              }
-              return null;
-            },
           ),
           const SizedBox(height: 20),
           CustomTextField(
             hintText: 'Email address',
             prefixIcon: const Icon(Icons.email),
             controller: emailController,
-            validator: (value) {
-              if (value == null || value.trim().isEmpty) {
-                return 'Please enter email address';
-              }
-              if (!RegExp(r'^[^@]+@[^@]+\.[^@]+$').hasMatch(value.trim())) {
-                return 'Please enter valid email address';
-              }
-              return null;
-            },
           ),
           const SizedBox(height: 20),
           CustomTextField(
@@ -171,15 +152,6 @@ class _RegistrationState extends State<RegistrationPage> {
             prefixIcon: const Icon(Icons.lock),
             controller: passwordController,
             obscureText: true,
-            validator: (value){
-              if (value == null || value.trim().isEmpty){
-                return 'Please enter password';
-              }
-              if (value.length < 6){
-                return 'Please enter atleast 6 characters';
-              }
-              return null;
-            },
           ),
           const SizedBox(height: 20),
           CustomTextField(
@@ -187,18 +159,6 @@ class _RegistrationState extends State<RegistrationPage> {
             prefixIcon: const Icon(Icons.lock),
             controller: confirmPasswordController,
             obscureText: true,
-            validator: (value){
-              if (value == null || value.trim().isEmpty){
-                return 'Retype password is empty';
-              }
-              if (value.length < 6){
-                return 'Please enter atleast 6 characters';
-              }
-              if (passwordController.text != value){
-                return 'Password and Retype password is not match';
-              }
-              return null;
-            },
           ),
         ],
       ),
@@ -245,15 +205,18 @@ class _RegistrationState extends State<RegistrationPage> {
           minimumSize: const Size(double.infinity, 50),
         ),
         onPressed: () {
-          context.read<RegistrationBloc>().add(
-            RegistrationButtonPressed(
-              firstname: firstNameController.text,
-              lastname: lastNameController.text,
-              email: emailController.text,
-              password: passwordController.text,
-              reTypePassword: confirmPasswordController.text,
-            ),
-          );
+          if (validateRegistration()) {
+            context.read<RegistrationBloc>().add(
+              RegistrationButtonPressed(
+                firstname: firstNameController.text,
+                lastname: lastNameController.text,
+                email: emailController.text,
+                password: passwordController.text,
+                reTypePassword: confirmPasswordController.text,
+              ),
+            );
+          }
+
           // Navigator.pushNamed(context, '/tabbar');
         },
         child: const Text(
@@ -289,5 +252,40 @@ class _RegistrationState extends State<RegistrationPage> {
         ],
       ),
     );
+  }
+
+  bool validateRegistration() {
+    String? errorMessage;
+
+    if (firstNameController.text.trim().isEmpty) {
+      errorMessage = 'Please enter first name';
+    } else if (lastNameController.text.trim().isEmpty) {
+      errorMessage = 'Please enter last name';
+    } else if (emailController.text.trim().isEmpty) {
+      errorMessage = 'Please enter email address';
+    } else if (!RegExp(r'^[^@]+@[^@]+\.[^@]+$')
+        .hasMatch(emailController.text.trim())) {
+      errorMessage = 'Please enter a valid email address';
+    } else if (passwordController.text.isEmpty) {
+      errorMessage = 'Please enter password';
+    } else if (passwordController.text.length < 6) {
+      errorMessage = 'Password must be at least 6 characters';
+    } else if (confirmPasswordController.text.isEmpty) {
+      errorMessage = 'Please confirm your password';
+    } else if (passwordController.text != confirmPasswordController.text) {
+      errorMessage = 'Passwords do not match';
+    }
+
+    if (errorMessage != null) {
+      CommonAlert.show(
+        context: context,
+        title: 'Invalid',
+        message: errorMessage,
+        candelText: null
+        // onConfirm: () => Navigator.pop(context),
+      );
+      return false;
+    }
+    return true;
   }
 }

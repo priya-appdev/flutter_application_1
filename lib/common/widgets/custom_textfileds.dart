@@ -5,7 +5,6 @@ class CustomTextField extends StatefulWidget {
   final Icon prefixIcon;
   final TextEditingController controller;
   final bool obscureText;
-  final String? Function(String?)? validator;
 
   const CustomTextField({
     super.key,
@@ -13,7 +12,6 @@ class CustomTextField extends StatefulWidget {
     required this.prefixIcon,
     required this.controller,
     this.obscureText = false,
-    this.validator
   });
 
   @override
@@ -32,8 +30,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
 
   @override
   Widget build(BuildContext context) {
-    return TextFormField(
-      validator: widget.validator,
+    return TextField(
       obscureText: isObscured,
       controller: widget.controller,
       decoration: InputDecoration(
