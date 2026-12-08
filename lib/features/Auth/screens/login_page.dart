@@ -4,6 +4,7 @@ import 'package:flutter_application_1/features/Auth/bloc/login/login_event.dart'
 import 'package:flutter_application_1/features/Auth/bloc/login/login_state.dart';
 import 'package:flutter_application_1/common/widgets/custom_header.dart';
 import 'package:flutter_application_1/common/widgets/custom_textfileds.dart';
+import 'package:flutter_application_1/common/widgets/common_alert.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
 class LoginPage extends StatefulWidget {
@@ -249,5 +250,28 @@ class _LoginPageState extends State<LoginPage> {
         child: Icon(icon, size: 40),
       ),
     );
+  }
+
+  bool validateLogin(){
+
+    String? errorMessage = '';
+
+    if (emailAddressController.text.trim().isEmpty){
+      errorMessage = 'Please enter email address';
+    }else if (!RegExp(r'^[^@]+@[^@]+\.[^@]+$')
+        .hasMatch(emailAddressController.text.trim())){
+          errorMessage = 'Please enter valid email address';
+    }else if (passwordController.text.trim().isEmpty){
+      errorMessage = 'Please enter password';
+    }else if (passwordController.text.trim().length < 6){
+      errorMessage = 'Please enter upto 6 character password';
+    }
+
+    if (errorMessage != null){
+        CommonAlert.show(context: context, title: 'Invalid', message: errorMessage,onConfirm: null);
+        return false;
+    }
+
+    return true;
   }
 }
