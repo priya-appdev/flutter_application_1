@@ -187,6 +187,18 @@ class _RegistrationState extends State<RegistrationPage> {
             prefixIcon: const Icon(Icons.lock),
             controller: confirmPasswordController,
             obscureText: true,
+            validator: (value){
+              if (value == null || value.trim().isEmpty){
+                return 'Retype password is empty';
+              }
+              if (value.length < 6){
+                return 'Please enter atleast 6 characters';
+              }
+              if (passwordController.text != value){
+                return 'Password and Retype password is not match';
+              }
+              return null;
+            },
           ),
         ],
       ),
