@@ -9,6 +9,8 @@ class PackageAdd extends StatefulWidget {
 }
 
 class _PackageAdd extends State<PackageAdd> {
+  int quantity = 1;
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(body: Column(children: [buildCustomHeader()]));
@@ -45,11 +47,48 @@ class _PackageAdd extends State<PackageAdd> {
   }
 
   Widget buildBottomView() {
-    return Container(
-      child: Card(child: Column(children: [
-            
-          ],
-        )),
+    return Card(
+      child: Column(
+        children: [
+          AspectRatio(
+            aspectRatio: 4 / 3,
+            child: Image.asset(
+              'assets/images/product.png',
+              fit: BoxFit.contain,
+            ),
+          ),
+          SizedBox(height: 15),
+          Row(
+            children: [
+              Text('Qty', style: TextStyle(fontSize: 18, color: Colors.black)),
+              Spacer(),
+              IconButton(
+                onPressed: () {
+                  setState(() {
+                    quantity = quantity + 1;
+                  });
+                },
+                icon: Icon(Icons.plus_one, size: 30, color: Colors.black),
+              ),
+              SizedBox(width: 10),
+              Text('$quantity', style: TextStyle(fontSize: 18)),
+              SizedBox(width: 10),
+              IconButton(
+                onPressed: () {
+                  setState(() {
+                    quantity = quantity - 1;
+                  });
+                },
+                icon: Icon(
+                  Icons.exposure_minus_1,
+                  size: 30,
+                  color: Colors.black,
+                ),
+              ),
+            ],
+          ),
+        ],
+      ),
     );
   }
 }

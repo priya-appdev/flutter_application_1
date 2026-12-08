@@ -131,18 +131,39 @@ class _RegistrationState extends State<RegistrationPage> {
             hintText: 'First name',
             prefixIcon: const Icon(Icons.person),
             controller: firstNameController,
+            validator: (value) {
+              if (value == null || value.trim().isEmpty) {
+                return 'Please enter first name';
+              }
+              return null;
+            },
           ),
           const SizedBox(height: 20),
           CustomTextField(
             hintText: 'Last name',
             prefixIcon: const Icon(Icons.person),
             controller: lastNameController,
+            validator: (value) {
+              if (value == null || value.trim().isEmpty) {
+                return 'Please enter last name';
+              }
+              return null;
+            },
           ),
           const SizedBox(height: 20),
           CustomTextField(
             hintText: 'Email address',
             prefixIcon: const Icon(Icons.email),
             controller: emailController,
+            validator: (value) {
+              if (value == null || value.trim().isEmpty) {
+                return 'Please enter email address';
+              }
+              if (!RegExp(r'^[^@]+@[^@]+\.[^@]+$').hasMatch(value.trim())) {
+                return 'Please enter valid email address';
+              }
+              return null;
+            },
           ),
           const SizedBox(height: 20),
           CustomTextField(
@@ -150,6 +171,15 @@ class _RegistrationState extends State<RegistrationPage> {
             prefixIcon: const Icon(Icons.lock),
             controller: passwordController,
             obscureText: true,
+            validator: (value){
+              if (value == null || value.trim().isEmpty){
+                return 'Please enter password';
+              }
+              if (value.length < 6){
+                return 'Please enter atleast 6 characters';
+              }
+              return null;
+            },
           ),
           const SizedBox(height: 20),
           CustomTextField(

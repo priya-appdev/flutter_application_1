@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_application_1/common/widgets/custom_header.dart';
+import 'package:flutter_application_1/common/widgets/common_alert.dart';
 
 class ProfilePage extends StatefulWidget {
   const ProfilePage({super.key});
@@ -16,6 +17,7 @@ class _ProfilePage extends State<ProfilePage> {
     {'title': 'Contact us', 'icon': 'person', 'route': '/contactus'},
     {'title': 'Privacy policy', 'icon': 'person', 'route': '/privacypolicy'},
     {'title': 'Terms & Condition', 'icon': 'person', 'route': '/terms'},
+    {'title': 'Delete', 'icon': 'person',},
     {'title': 'Logout', 'icon': 'person', 'route': '/login'},
   ];
 
@@ -49,7 +51,32 @@ class _ProfilePage extends State<ProfilePage> {
       itemBuilder: (context, index) {
         return InkWell(
           onTap: () {
-            Navigator.pushNamed(context, itemList[index]['route']!);
+            final title = itemList[index]['title']!;
+            if (title == 'Delete') {
+              CommonAlert.show(
+                context: context,
+                title: 'Delete Account ?',
+                message: 'Are you sure you want to delete account ?',
+                candelText: 'Cancel',
+                confirmText: 'Delete',
+                onConfirm: () {
+                  debugPrint('Account delete');
+                },
+              );
+            } else if (title == 'Logout') {
+              CommonAlert.show(
+                context: context,
+                title: 'Logout',
+                message: 'Are you sure you want to logout?',
+                candelText: 'Cancel',
+                confirmText: 'Logout',
+                onConfirm: () {
+                  Navigator.pushNamedAndRemoveUntil(context, '/login', (route) => false);
+                },
+              );
+            } else {
+              Navigator.pushNamed(context, itemList[index]['route']!);
+            }
           },
           child: Column(
             children: [
