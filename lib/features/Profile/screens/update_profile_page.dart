@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/common/widgets/custom_header.dart';
-import 'package:flutter_application_1/common/widgets/custom_textfileds.dart';
+
+import '../../../common/widgets/custom_header.dart';
+import '../../../common/widgets/custom_textfileds.dart';
+import '../../../common/service/preference_service.dart';
 
 class UpdateProfilePage extends StatefulWidget {
   const UpdateProfilePage({super.key});
@@ -10,14 +12,14 @@ class UpdateProfilePage extends StatefulWidget {
 }
 
 class _UpdateProfilePage extends State<UpdateProfilePage> {
+  final TextEditingController firstNameController = TextEditingController();
+  final TextEditingController lastNameController = TextEditingController();
+  final TextEditingController emailAddressController = TextEditingController();
+  final TextEditingController oldPasswordController = TextEditingController();
+  final TextEditingController newPasswordController = TextEditingController();
+  final TextEditingController retypePasswordController =
+      TextEditingController();
 
-  final TextEditingController firstName = TextEditingController();
-  final TextEditingController lastName = TextEditingController();
-  final TextEditingController emailAddress = TextEditingController();
-  final TextEditingController oldPassword = TextEditingController();
-  final TextEditingController newPassword = TextEditingController();
-  final TextEditingController retypePassword = TextEditingController();
-  
   bool ischecked = false;
 
   @override
@@ -31,6 +33,24 @@ class _UpdateProfilePage extends State<UpdateProfilePage> {
         ],
       ),
     );
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    getUserdetails();
+  }
+
+  @override
+  void dispose() {
+    
+    firstNameController.dispose();
+    lastNameController.dispose();
+    emailAddressController.dispose();
+    oldPasswordController.dispose();
+    newPasswordController.dispose();
+    retypePasswordController.dispose();
+    super.dispose();
   }
 
   Widget buildHeader() {
@@ -76,19 +96,19 @@ class _UpdateProfilePage extends State<UpdateProfilePage> {
             CustomTextField(
               hintText: "Enter first name",
               prefixIcon: Icon(Icons.person),
-              controller: firstName,
+              controller: firstNameController,
             ),
             SizedBox(height: 15),
             CustomTextField(
               hintText: "Enter last name",
               prefixIcon: Icon(Icons.person),
-              controller: lastName,
+              controller: lastNameController,
             ),
             SizedBox(height: 15),
             CustomTextField(
               hintText: "Enter email address",
               prefixIcon: Icon(Icons.email),
-              controller: emailAddress,
+              controller: emailAddressController,
             ),
             SizedBox(height: 15),
             Row(
@@ -124,21 +144,21 @@ class _UpdateProfilePage extends State<UpdateProfilePage> {
               CustomTextField(
                 hintText: 'Enter old password',
                 prefixIcon: Icon(Icons.lock),
-                controller: oldPassword,
+                controller: oldPasswordController,
                 obscureText: true,
               ),
               SizedBox(height: 15),
               CustomTextField(
                 hintText: 'Enter new password',
                 prefixIcon: Icon(Icons.lock),
-                controller: newPassword,
+                controller: newPasswordController,
                 obscureText: true,
               ),
               SizedBox(height: 15),
               CustomTextField(
                 hintText: 'Enter confirm password',
                 prefixIcon: Icon(Icons.lock),
-                controller: retypePassword,
+                controller: retypePasswordController,
                 obscureText: true,
               ),
             ],
@@ -161,5 +181,15 @@ class _UpdateProfilePage extends State<UpdateProfilePage> {
         ),
       ),
     );
+  }
+
+  Future<void> getUserdetails() async {
+    final userDetail = await PreferenceService.getUser();
+    if (userDetail != null) {
+      firstNameController.text = userDetail.firstName;
+      lastNameController.text = userDetail.lastName;
+      emailAddressController.text = userDetail.emailAddress;
+      oldPasswordController.text = userDetail.password;
+    }
   }
 }

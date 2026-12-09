@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+
 import '../../../common/widgets/custom_header.dart';
 import '../../../common/widgets/custom_textfileds.dart';
+import '../../../common/widgets/common_alert.dart';
 
 class Createnewpassword extends StatefulWidget {
   const Createnewpassword({super.key});
@@ -10,8 +12,8 @@ class Createnewpassword extends StatefulWidget {
 }
 
 class _Createnewpassword extends State<Createnewpassword> {
-  final TextEditingController newPassword = TextEditingController();
-  final TextEditingController confirmPassword = TextEditingController();
+  final TextEditingController newPasswordController = TextEditingController();
+  final TextEditingController confirmPasswordController = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -24,6 +26,12 @@ class _Createnewpassword extends State<Createnewpassword> {
         ],
       ),
     );
+  }
+  @override
+  void dispose(){
+    newPasswordController.dispose();
+    confirmPasswordController.dispose();
+    super.dispose();
   }
 
   Widget buildHeader() {
@@ -76,14 +84,14 @@ class _Createnewpassword extends State<Createnewpassword> {
           CustomTextField(
             hintText: 'Enter new password',
             prefixIcon: Icon(Icons.lock),
-            controller: newPassword,
+            controller: newPasswordController,
             obscureText: true,
           ),
           SizedBox(height: 15),
           CustomTextField(
             hintText: 'Enter retype password',
             prefixIcon: Icon(Icons.lock),
-            controller: confirmPassword,
+            controller: confirmPasswordController,
             obscureText: true,
           ),
           SizedBox(height: 20),
@@ -107,5 +115,32 @@ class _Createnewpassword extends State<Createnewpassword> {
         ],
       ),
     );
+  }
+
+  bool validateCreateNewPassword() {
+    String? errorMessage;
+
+    if (newPasswordController.text.trim().isEmpty) {
+      errorMessage = 'Please enter password';
+    } else if (newPasswordController.text.trim().length < 6) {
+      errorMessage = 'Please enter atleast 6 charcaters password';
+    } else if (confirmPasswordController.text.trim().isEmpty) {
+      errorMessage = 'Please enter confirm password';
+    } else if (confirmPasswordController.text.trim().length < 6) {
+      errorMessage = 'Please enter atleast 6 charcaters confirm password';
+    } else if (newPasswordController.text != confirmPasswordController.text) {
+      errorMessage = 'Newpassword and Conmfirmpassword are not match';
+    }
+
+    if (errorMessage != null) {
+      CommonAlert.show(
+        context: context,
+        title: 'Invalid',
+        message: errorMessage,
+        candelText: null,
+      );
+      return false;
+    }
+    return true;
   }
 }

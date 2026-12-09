@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+
 import '../../../common/widgets/custom_header.dart';
 import '../../../common/widgets/custom_textfileds.dart';
+import '../../../common/widgets/common_alert.dart';
 
 class ForgotPassword extends StatefulWidget {
   const ForgotPassword({super.key});
@@ -10,7 +12,13 @@ class ForgotPassword extends StatefulWidget {
 }
 
 class _ForgotPassword extends State<ForgotPassword> {
-  final TextEditingController emailAddress = TextEditingController();
+  final TextEditingController emailAddressController = TextEditingController();
+
+  @override
+  void dispose() {
+    emailAddressController.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -75,7 +83,7 @@ class _ForgotPassword extends State<ForgotPassword> {
           CustomTextField(
             hintText: 'Enter email address',
             prefixIcon: Icon(Icons.email),
-            controller: emailAddress,
+            controller: emailAddressController,
           ),
           SizedBox(height: 20),
           TextButton(
@@ -98,5 +106,27 @@ class _ForgotPassword extends State<ForgotPassword> {
         ],
       ),
     );
+  }
+
+  bool validateForgotPassword() {
+    String? errorMessage;
+
+    if (emailAddressController.text.trim().isEmpty) {
+      errorMessage = 'Please enter email address';
+    } else if (!RegExp(r'^[^@]+@[^@]+\.[^@]+$')
+        .hasMatch(emailAddressController.text.trim())) {
+      errorMessage = 'Please enter valid email address';
+    }
+
+    if (errorMessage != null) {
+      CommonAlert.show(
+        context: context,
+        title: 'Invalid',
+        message: errorMessage,
+        candelText: null,
+      );
+      return false;
+    }
+    return true;
   }
 }

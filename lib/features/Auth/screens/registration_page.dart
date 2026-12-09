@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_application_1/features/Auth/models/user_model.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
 import '../../../common/widgets/custom_header.dart';
 import '../../../common/widgets/common_alert.dart';
 import '../../../common/widgets/custom_textfileds.dart';
 import '../../../features/Auth/bloc/registration/registration_state.dart';
 import '../../../features/Auth/bloc/registration/registration_event.dart';
 import '../../../features/Auth/bloc/registration/registration_bloc.dart';
+import '../../../common/service/preference_service.dart';
 
 class RegistrationPage extends StatefulWidget {
   const RegistrationPage({super.key});
@@ -23,7 +26,7 @@ class _RegistrationState extends State<RegistrationPage> {
       TextEditingController();
 
   bool receivePromotionalEmails = false;
-  
+
   @override
   void dispose() {
     firstNameController.dispose();
@@ -40,6 +43,16 @@ class _RegistrationState extends State<RegistrationPage> {
     return BlocListener<RegistrationBloc, RegistrationState>(
       listener: (context, state) {
         if (state is RegistrationSucces) {
+
+          final user = UserModel(
+            firstName: firstNameController.text,
+            lastName: lastNameController.text,
+            emailAddress: emailController.text,
+            password: passwordController.text,
+          );
+          PreferenceService.saveUser(user);
+
+          Future.delayed(Duration(seconds: 2));
           Navigator.pushNamedAndRemoveUntil(
             context,
             '/tabbar',
@@ -280,7 +293,7 @@ class _RegistrationState extends State<RegistrationPage> {
         context: context,
         title: 'Invalid',
         message: errorMessage,
-        candelText: null
+        candelText: null,
         // onConfirm: () => Navigator.pop(context),
       );
       return false;

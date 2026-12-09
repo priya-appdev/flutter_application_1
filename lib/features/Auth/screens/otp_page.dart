@@ -9,8 +9,7 @@ class OtpPage extends StatefulWidget {
 }
 
 class _OtpPage extends State<OtpPage> {
-  final TextEditingController num1 = TextEditingController();
-  final TextEditingController num2 = TextEditingController();
+  
 
   final List<TextEditingController> otpController = List.generate(
     6,
