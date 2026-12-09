@@ -1,7 +1,10 @@
-import 'package:flutter_application_1/features/Auth/bloc/forgot_password/forgot_password_event.dart';
-import 'package:flutter_application_1/features/Auth/bloc/forgot_password/forgot_password_state.dart';
+
+
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter/cupertino.dart';
+
+import '../forgot_password/forgot_password_event.dart';
+import '../forgot_password/forgot_password_state.dart';
 
 class ForgotPaaswordBloc extends Bloc<ForgotPasswordEvent, ForgotPasswordState> {
   

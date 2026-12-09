@@ -1,10 +1,10 @@
 import 'dart:developer';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/common/widgets/custom_header.dart';
-import 'package:flutter_application_1/common/widgets/custom_segment.dart';
-import 'package:flutter_application_1/common/widgets/custome_package.dart';
-import 'package:flutter_application_1/common/widgets/custome_item.dart';
+import '../../../common/widgets/custom_header.dart';
+import '../../../common/widgets/custom_segment.dart';
+import '../../../common/widgets/custome_package.dart';
+import '../../../common/widgets/custome_item.dart';
 
 class HomePageDetail extends StatefulWidget {
   final String countryName;

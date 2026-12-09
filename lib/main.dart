@@ -1,17 +1,21 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/features/Home/screens/package_add.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
+import '/features/Home/screens/package_add.dart';
 import 'features/Home/screens/home_detail_page.dart';
-import 'features/Auth/screens/registration_page.dart';
+
 import 'features/Profile/screens/esim_list_page.dart';
+import 'features/Profile/screens/update_profile_page.dart';
+
+import 'features/Auth/screens/registration_page.dart';
 import 'features/Auth/screens/create_new_password.dart';
 import 'features/Auth/screens/forgot_password.dart';
 import 'features/Auth/screens/otp_page.dart';
-import 'features/Profile/screens/update_profile_page.dart';
 import 'features/Auth/screens/login_page.dart';
+
 import 'features/Auth/bloc/login/login_bloc.dart';
 import 'features/Auth/bloc/registration/registration_bloc.dart';
+
 import 'main_screen.dart';
 
 void main() {

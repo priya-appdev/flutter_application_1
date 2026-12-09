@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/common/widgets/custom_header.dart';
+import '../../../common/widgets/custom_header.dart';
 
 class PackageAdd extends StatefulWidget {
   const PackageAdd({super.key});

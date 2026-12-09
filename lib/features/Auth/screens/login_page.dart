@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/features/Auth/bloc/login/login_bloc.dart';
-import 'package:flutter_application_1/features/Auth/bloc/login/login_event.dart';
-import 'package:flutter_application_1/features/Auth/bloc/login/login_state.dart';
-import 'package:flutter_application_1/common/widgets/custom_header.dart';
-import 'package:flutter_application_1/common/widgets/custom_textfileds.dart';
-import 'package:flutter_application_1/common/widgets/common_alert.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+
+import '../bloc/login/login_BLoC.dart';
+import '../bloc/login/login_event.dart';
+import '../bloc/login/login_state.dart';
+import '../../../common/widgets/custom_header.dart';
+import '../../../common/widgets/custom_textfileds.dart';
+import '../../../common/widgets/common_alert.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -252,24 +253,28 @@ class _LoginPageState extends State<LoginPage> {
     );
   }
 
-  bool validateLogin(){
+  bool validateLogin() {
+    String? errorMessage;
 
-    String? errorMessage = '';
-
-    if (emailAddressController.text.trim().isEmpty){
+    if (emailAddressController.text.trim().isEmpty) {
       errorMessage = 'Please enter email address';
-    }else if (!RegExp(r'^[^@]+@[^@]+\.[^@]+$')
-        .hasMatch(emailAddressController.text.trim())){
-          errorMessage = 'Please enter valid email address';
-    }else if (passwordController.text.trim().isEmpty){
+    } else if (!RegExp(r'^[^@]+@[^@]+\.[^@]+$')
+        .hasMatch(emailAddressController.text.trim())) {
+      errorMessage = 'Please enter valid email address';
+    } else if (passwordController.text.trim().isEmpty) {
       errorMessage = 'Please enter password';
-    }else if (passwordController.text.trim().length < 6){
+    } else if (passwordController.text.trim().length < 6) {
       errorMessage = 'Please enter upto 6 character password';
     }
 
-    if (errorMessage != null){
-        CommonAlert.show(context: context, title: 'Invalid', message: errorMessage,onConfirm: null);
-        return false;
+    if (errorMessage != null) {
+      CommonAlert.show(
+        context: context,
+        title: 'Invalid',
+        message: errorMessage,
+        onConfirm: null,
+      );
+      return false;
     }
 
     return true;

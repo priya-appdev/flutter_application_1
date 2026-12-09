@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_application_1/common/widgets/custom_header.dart';
-import 'package:flutter_application_1/common/widgets/common_alert.dart';
-import 'package:flutter_application_1/common/widgets/custom_textfileds.dart';
-import 'package:flutter_application_1/features/Auth/bloc/registration/registration_state.dart';
-import 'package:flutter_application_1/features/Auth/bloc/registration/registration_event.dart';
-import 'package:flutter_application_1/features/Auth/bloc/registration/registration_bloc.dart';
+import '../../../common/widgets/custom_header.dart';
+import '../../../common/widgets/common_alert.dart';
+import '../../../common/widgets/custom_textfileds.dart';
+import '../../../features/Auth/bloc/registration/registration_state.dart';
+import '../../../features/Auth/bloc/registration/registration_event.dart';
+import '../../../features/Auth/bloc/registration/registration_bloc.dart';
 
 class RegistrationPage extends StatefulWidget {
   const RegistrationPage({super.key});
@@ -23,8 +23,7 @@ class _RegistrationState extends State<RegistrationPage> {
       TextEditingController();
 
   bool receivePromotionalEmails = false;
-  final _formKey = GlobalKey<FormState>();
-
+  
   @override
   void dispose() {
     firstNameController.dispose();

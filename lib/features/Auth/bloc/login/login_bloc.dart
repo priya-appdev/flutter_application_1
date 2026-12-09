@@ -1,9 +1,9 @@
 
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
-import 'package:flutter_application_1/features/Auth/bloc/login/login_event.dart';
-import 'package:flutter_application_1/features/Auth/bloc/login/login_state.dart';
+
+import '../login/login_event.dart';
+import '../login/login_state.dart';
 
 class LoginBloc extends Bloc<LoginEvent,LoginState>{
 
@@ -23,6 +23,7 @@ class LoginBloc extends Bloc<LoginEvent,LoginState>{
       debugPrint('Login Successful');
     });
   }
+  
 }
 
 //emit: sending or updating current state

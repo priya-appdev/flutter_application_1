@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_application_1/common/widgets/custom_header.dart';
-import 'package:flutter_application_1/common/widgets/custom_segment.dart';
-import 'package:flutter_application_1/common/widgets/custom_countryList.dart';
+import '../../../common/widgets/custom_header.dart';
+import '../../../common/widgets/custom_segment.dart';
+import '../../../common/widgets/custom_countryList.dart';
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
