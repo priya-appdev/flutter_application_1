@@ -13,8 +13,8 @@ import 'features/Auth/screens/forgot_password.dart';
 import 'features/Auth/screens/otp_page.dart';
 import 'features/Auth/screens/login_page.dart';
 
-import 'features/Auth/bloc/login/login_bloc.dart';
-import 'features/Auth/bloc/registration/registration_bloc.dart';
+import 'features/Auth/bloc/login_page/loginpage_bloc.dart';
+import 'features/Auth/bloc/registration_page/registration_bloc.dart';
 
 import 'main_screen.dart';
 

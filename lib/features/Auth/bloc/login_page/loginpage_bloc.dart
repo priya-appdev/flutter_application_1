@@ -1,9 +1,8 @@
-
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../login/login_event.dart';
-import '../login/login_state.dart';
+import '../login_page/loginpage_event.dart';
+import '../login_page/loginpage_state.dart';
 
 class LoginBloc extends Bloc<LoginEvent,LoginState>{
 
@@ -25,5 +24,3 @@ class LoginBloc extends Bloc<LoginEvent,LoginState>{
   }
   
 }
-
-//emit: sending or updating current state

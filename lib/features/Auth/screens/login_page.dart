@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 
-import '../bloc/login/login_BLoC.dart';
-import '../bloc/login/login_event.dart';
-import '../bloc/login/login_state.dart';
+import '../bloc/login_page/loginpage_bloc.dart';
+import '../bloc/login_page/loginpage_event.dart';
+import '../bloc/login_page/loginpage_state.dart';
 import '../../../common/widgets/custom_header.dart';
 import '../../../common/widgets/custom_textfileds.dart';
 import '../../../common/widgets/common_alert.dart';
+import '../../../common/service/network_service.dart';
 
 class LoginPage extends StatefulWidget {
   const LoginPage({super.key});
@@ -162,7 +163,14 @@ class _LoginPageState extends State<LoginPage> {
               ),
               minimumSize: const Size(double.infinity, 50),
             ),
-            onPressed: () {
+            onPressed: () async{
+              final isConnected = await NetworkService.checkInternetConnection();
+
+              if (isConnected){
+                debugPrint('connected Network'); 
+              }else{
+                debugPrint('Not connected ');
+              }
               context.read<LoginBloc>().add(
                 LoginButtonPressed(
                   email: emailAddressController.text,

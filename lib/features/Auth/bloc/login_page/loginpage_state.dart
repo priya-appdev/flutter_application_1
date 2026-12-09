@@ -1,4 +1,3 @@
-
 abstract class LoginState {}
 
 class LoginInitail extends LoginState{}

@@ -5,9 +5,9 @@ import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../common/widgets/custom_header.dart';
 import '../../../common/widgets/common_alert.dart';
 import '../../../common/widgets/custom_textfileds.dart';
-import '../../../features/Auth/bloc/registration/registration_state.dart';
-import '../../../features/Auth/bloc/registration/registration_event.dart';
-import '../../../features/Auth/bloc/registration/registration_bloc.dart';
+import '../../../features/Auth/bloc/registration_page/registration_bloc.dart';
+import '../../../features/Auth/bloc/registration_page/registration_event.dart';
+import '../../../features/Auth/bloc/registration_page/registration_state.dart';
 import '../../../common/service/preference_service.dart';
 
 class RegistrationPage extends StatefulWidget {
